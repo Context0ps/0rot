@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerorotharness"
+version = "1.0.0"
+authors = [
+    { name = "0(rot) Open Source Team", email = "maintainers@zerorotharness.org" }
+]
+description = "A local, stateless memory harness that keeps agent chat history at O(1) by storing working state in SQLite."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Development Status :: 4 - Beta",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+langchain = [
+    "langchain>=0.2.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+zerorot = "core.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["core*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
