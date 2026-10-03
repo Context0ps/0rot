@@ -109,6 +109,8 @@ A recorded 50-step run on this tree:
 
 ## Using it as middleware
 
+### Basic usage
+
 ```python
 from core import ZeroRotAdapter, ZeroRotTemplateGenerator
 
@@ -134,7 +136,202 @@ feedback = adapter.process_mutation(proposed_new_state)
 adapter.rollback(1)
 ```
 
-LangChain / CrewAI tool helpers are optional and degrade to a string if LangChain is not installed.
+### Drop-in adapter for traditional chat history
+
+If you have a traditional append-only chat transcript, use `from_traditional_history()` to convert it to the bounded two-message payload:
+
+```python
+from core import ZeroRotAdapter
+
+adapter = ZeroRotAdapter(
+    initial_state={"meta": {"session_id": "chat-1"}},
+    session_id="chat-1",
+    data_dir=".zerorot",
+)
+
+# Traditional chat history (grows every turn)
+chat_history = [
+    {"role": "user", "content": "First request"},
+    {"role": "assistant", "content": '{"status": "ok"}'},
+    {"role": "user", "content": "Second request"},
+    {"role": "assistant", "content": '{"status": "done"}'},
+]
+
+# Convert to bounded payload (only 2 messages, prior history not copied)
+payload, receipt = adapter.from_traditional_history(
+    system_persona="You are a helpful assistant",
+    chat_history=chat_history,
+    new_user_delta="Third request",
+)
+
+print(f"Messages: {receipt.message_count}")  # Always 2
+print(f"Tokens: {receipt.token_estimate}")
+print(f"Ceiling OK: {receipt.ceiling_respected}")
+```
+
+### Queryable memory
+
+Query individual facts from the SQLite version ledger without retrieving the full state or chat history:
+
+```python
+# Store a fact in the scratchpad
+state = adapter._read_state()
+state["user_preferences"] = {"theme": "dark", "notifications": True}
+adapter.process_mutation_result(state)
+
+# Query a specific fact by dotted path
+theme = adapter.query_fact("user_preferences.theme")
+print(theme)  # "dark"
+
+# Query from a specific version
+old_theme = adapter.query_fact("user_preferences.theme", version=1)
+```
+
+The queried fact is not automatically merged into the assembled prompt unless you explicitly write it into the scratchpad.
+
+### Per-turn receipts
+
+Every assembly returns a receipt with token estimates, message count, scratchpad size, and ceiling status:
+
+```python
+payload, receipt = adapter.assemble_with_receipt(
+    system_persona="You are helpful",
+    user_prompt="Process this request",
+)
+
+print(receipt.message_count)       # Always 2
+print(receipt.token_estimate)      # Estimated tokens in payload
+print(receipt.scratchpad_bytes)    # Current scratchpad size
+print(receipt.ceiling_respected)   # True if within limits
+print(receipt.to_dict())           # Serialize for logging
+```
+
+Run many turns and assert the receipt stays flat (message count 2, tokens bounded) while a naive append of the same deltas would grow linearly.
+
+---
+
+## Integrations with LangChain, Claude, and Pi
+
+0(rot) provides drop-in integrations that intercept growing conversation transcripts and replace them with bounded two-message payloads. All integrations expose `query_fact` so agents can retrieve individual facts without dumping the full ledger into the prompt.
+
+### LangChain Integration
+
+Install: `pip install -e ".[langchain]"`
+
+```python
+from core import ZeroRotAdapter
+from integrations import intercept_langchain_messages
+
+adapter = ZeroRotAdapter(
+    initial_state={"meta": {"session_id": "lc-1"}},
+    session_id="lc-1",
+    data_dir=".zerorot",
+    max_scratchpad_bytes=10000,
+)
+
+# Growing LangChain message list
+messages = [
+    {"role": "user", "content": "First request"},
+    {"role": "assistant", "content": '{"status": "ok"}'},
+    {"role": "user", "content": "Second request"},
+    # ... many more turns
+]
+
+# Intercept and get bounded payload (only 2 messages)
+payload, receipt = intercept_langchain_messages(
+    adapter,
+    messages,
+    new_user_delta="Latest request",
+)
+
+print(f"Messages: {receipt.message_count}")  # Always 2
+print(f"Tokens: {receipt.token_estimate}")
+# Prior transcript is NOT in the payload
+```
+
+### Claude Integration
+
+Install: `pip install -e ".[claude]"`
+
+```python
+from core import ZeroRotAdapter
+from integrations import ZeroRotClaudeMiddleware, create_claude_query_tool
+
+adapter = ZeroRotAdapter(
+    initial_state={"meta": {"session_id": "claude-1"}},
+    session_id="claude-1",
+    data_dir=".zerorot",
+)
+
+middleware = ZeroRotClaudeMiddleware(adapter)
+
+# Prepare bounded messages for Claude API
+conversation_history = [
+    {"role": "user", "content": "What's my user ID?"},
+    {"role": "assistant", "content": '{"user_id": "u123"}'},
+    # ... many more turns
+]
+
+bounded_messages, receipt = middleware.prepare_messages(
+    conversation_history,
+    new_user_message="What's my status?",
+)
+# Send bounded_messages to Claude (only 2 messages)
+
+# Expose query_fact as a Claude tool
+query_tool = create_claude_query_tool(adapter)
+# Register query_tool with Claude's tool use API
+
+# Query a fact without full scratchpad dump
+user_id = middleware.query_fact("user.id")
+```
+
+### Pi Integration
+
+Install: `pip install -e ".[pi]"`
+
+```python
+from core import ZeroRotAdapter
+from integrations import ZeroRotPiPlugin
+
+adapter = ZeroRotAdapter(
+    initial_state={"meta": {"session_id": "pi-1"}},
+    session_id="pi-1",
+    data_dir=".zerorot",
+)
+
+plugin = ZeroRotPiPlugin(adapter)
+
+# Intercept Pi conversation
+conversation = [
+    {"role": "user", "content": "Check logs"},
+    {"role": "assistant", "content": '{"logs": "checked"}'},
+    # ... many more turns
+]
+
+bounded_messages, receipt = plugin.intercept_conversation(
+    conversation,
+    new_user_input="Deploy to production",
+)
+# Send bounded_messages to the model (only 2 messages)
+
+# Get tools Pi can call
+tools = plugin.get_tool_definitions()
+# Register tools with Pi
+
+# Execute a query tool call
+result = plugin.execute_tool(
+    "query_memory_fact",
+    {"key": "project.status"},
+)
+print(result["value"])  # Only the queried fact, not full state
+```
+
+All three integrations:
+- Intercept growing transcripts and return bounded 2-message payloads
+- Expose `query_fact` to retrieve individual facts without dumping the ledger
+- Return per-turn receipts proving message count stays at 2
+- Work without API keys in tests (see `tests/test_integrations.py`)
 
 ---
 

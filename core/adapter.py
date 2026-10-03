@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import os
 import uuid
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from core.jsonutil import compute_diff, first_immutable_violation, rejection_hint
 from core.models import (
@@ -25,6 +25,44 @@ from core.tokens import estimate_messages_tokens, estimate_text_tokens, payload_
 
 
 Executor = Callable[[List[Dict[str, str]]], str]
+
+
+class AssemblyReceipt:
+    """Metadata about an assembled payload."""
+    
+    def __init__(
+        self,
+        message_count: int,
+        token_estimate: int,
+        scratchpad_bytes: int,
+        scratchpad_tokens: int,
+        ceiling_respected: bool,
+        version: int,
+    ):
+        self.message_count = message_count
+        self.token_estimate = token_estimate
+        self.scratchpad_bytes = scratchpad_bytes
+        self.scratchpad_tokens = scratchpad_tokens
+        self.ceiling_respected = ceiling_respected
+        self.version = version
+    
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "message_count": self.message_count,
+            "token_estimate": self.token_estimate,
+            "scratchpad_bytes": self.scratchpad_bytes,
+            "scratchpad_tokens": self.scratchpad_tokens,
+            "ceiling_respected": self.ceiling_respected,
+            "version": self.version,
+        }
+    
+    def __repr__(self) -> str:
+        return (
+            f"AssemblyReceipt(messages={self.message_count}, "
+            f"tokens={self.token_estimate}, "
+            f"scratchpad_bytes={self.scratchpad_bytes}, "
+            f"ceiling_ok={self.ceiling_respected})"
+        )
 
 
 def default_data_dir() -> str:
@@ -307,6 +345,103 @@ class ZeroRotAdapter:
             "token_estimate": estimate_messages_tokens(messages),
             "state_version": self.current_version(),
         }
+    
+    def assemble_with_receipt(
+        self,
+        system_persona: str,
+        user_prompt: str,
+        knowledge_slice: Optional[Dict[str, Any]] = None,
+    ) -> Tuple[List[Dict[str, str]], AssemblyReceipt]:
+        """Assemble payload and return it with a receipt of metadata."""
+        payload = self.assemble_payload(system_persona, user_prompt, knowledge_slice)
+        
+        current_state = self.store.get_state(self.session_id)
+        state_json = json.dumps(current_state, ensure_ascii=False)
+        scratchpad_bytes = len(state_json.encode("utf-8"))
+        scratchpad_tokens = estimate_text_tokens(state_json)
+        
+        ceiling_error = self._check_scratchpad_ceiling(current_state)
+        ceiling_respected = ceiling_error is None
+        
+        receipt = AssemblyReceipt(
+            message_count=len(payload),
+            token_estimate=estimate_messages_tokens(payload),
+            scratchpad_bytes=scratchpad_bytes,
+            scratchpad_tokens=scratchpad_tokens,
+            ceiling_respected=ceiling_respected,
+            version=self.current_version(),
+        )
+        
+        return payload, receipt
+    
+    def query_fact(self, key: str, version: Optional[int] = None) -> Optional[Any]:
+        """Query a single fact from the scratchpad by dotted key path.
+        
+        Returns the value at the specified path, or None if not found.
+        Does not return the full state or chat history.
+        """
+        from core.jsonutil import get_by_path
+        
+        if version is None:
+            state = self.store.get_state(self.session_id)
+        else:
+            state = self.store.get_state_at(self.session_id, version)
+        
+        return get_by_path(state, key)
+    
+    def from_traditional_history(
+        self,
+        system_persona: str,
+        chat_history: List[Dict[str, str]],
+        new_user_delta: str,
+        auto_commit: bool = True,
+    ) -> Tuple[List[Dict[str, str]], AssemblyReceipt]:
+        """Drop-in adapter: convert a growing chat transcript to bounded payload.
+        
+        Takes a traditional append-only chat history and the new user delta,
+        extracts state from the last assistant turn (if any), and returns
+        only the bounded two-message payload (system + scratchpad + this turn).
+        
+        The prior transcript is NOT copied into the outgoing messages.
+        
+        Args:
+            system_persona: System instructions
+            chat_history: Traditional chat history (list of {role, content})
+            new_user_delta: The new user input for this turn
+            auto_commit: If True, automatically commit the extracted state
+        
+        Returns:
+            (payload, receipt): Two-message payload and metadata receipt
+        """
+        # Extract the last assistant response if present
+        last_assistant = None
+        for message in reversed(chat_history):
+            if message.get("role") == "assistant":
+                last_assistant = message.get("content", "")
+                break
+        
+        # Try to extract structured state from the last assistant turn
+        if last_assistant:
+            try:
+                from core.jsonutil import parse_llm_json
+                extracted = parse_llm_json(last_assistant)
+                if auto_commit and isinstance(extracted, dict):
+                    result = self.process_mutation_result(extracted)
+                    if not result.ok:
+                        # If the extracted state is invalid, just increment the counter
+                        state = self.store.get_state(self.session_id)
+                        if "meta" in state and "step_counter" in state["meta"]:
+                            state["meta"]["step_counter"] += 1
+                        self.process_mutation_result(state)
+            except (ValueError, json.JSONDecodeError):
+                # No structured state in the last turn, just increment counter
+                state = self.store.get_state(self.session_id)
+                if "meta" in state and "step_counter" in state["meta"]:
+                    state["meta"]["step_counter"] += 1
+                    self.process_mutation_result(state)
+        
+        # Assemble the bounded payload (ignores the chat_history entirely)
+        return self.assemble_with_receipt(system_persona, new_user_delta)
 
     def get_langchain_tool(self):
         try:
