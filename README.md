@@ -109,6 +109,8 @@ A recorded 50-step run on this tree:
 
 ## Using it as middleware
 
+### Basic usage
+
 ```python
 from core import ZeroRotAdapter, ZeroRotTemplateGenerator
 
@@ -133,6 +135,78 @@ feedback = adapter.process_mutation(proposed_new_state)
 
 adapter.rollback(1)
 ```
+
+### Drop-in adapter for traditional chat history
+
+If you have a traditional append-only chat transcript, use `from_traditional_history()` to convert it to the bounded two-message payload:
+
+```python
+from core import ZeroRotAdapter
+
+adapter = ZeroRotAdapter(
+    initial_state={"meta": {"session_id": "chat-1"}},
+    session_id="chat-1",
+    data_dir=".zerorot",
+)
+
+# Traditional chat history (grows every turn)
+chat_history = [
+    {"role": "user", "content": "First request"},
+    {"role": "assistant", "content": '{"status": "ok"}'},
+    {"role": "user", "content": "Second request"},
+    {"role": "assistant", "content": '{"status": "done"}'},
+]
+
+# Convert to bounded payload (only 2 messages, prior history not copied)
+payload, receipt = adapter.from_traditional_history(
+    system_persona="You are a helpful assistant",
+    chat_history=chat_history,
+    new_user_delta="Third request",
+)
+
+print(f"Messages: {receipt.message_count}")  # Always 2
+print(f"Tokens: {receipt.token_estimate}")
+print(f"Ceiling OK: {receipt.ceiling_respected}")
+```
+
+### Queryable memory
+
+Query individual facts from the SQLite version ledger without retrieving the full state or chat history:
+
+```python
+# Store a fact in the scratchpad
+state = adapter._read_state()
+state["user_preferences"] = {"theme": "dark", "notifications": True}
+adapter.process_mutation_result(state)
+
+# Query a specific fact by dotted path
+theme = adapter.query_fact("user_preferences.theme")
+print(theme)  # "dark"
+
+# Query from a specific version
+old_theme = adapter.query_fact("user_preferences.theme", version=1)
+```
+
+The queried fact is not automatically merged into the assembled prompt unless you explicitly write it into the scratchpad.
+
+### Per-turn receipts
+
+Every assembly returns a receipt with token estimates, message count, scratchpad size, and ceiling status:
+
+```python
+payload, receipt = adapter.assemble_with_receipt(
+    system_persona="You are helpful",
+    user_prompt="Process this request",
+)
+
+print(receipt.message_count)       # Always 2
+print(receipt.token_estimate)      # Estimated tokens in payload
+print(receipt.scratchpad_bytes)    # Current scratchpad size
+print(receipt.ceiling_respected)   # True if within limits
+print(receipt.to_dict())           # Serialize for logging
+```
+
+Run many turns and assert the receipt stays flat (message count 2, tokens bounded) while a naive append of the same deltas would grow linearly.
 
 LangChain / CrewAI tool helpers are optional and degrade to a string if LangChain is not installed.
 
