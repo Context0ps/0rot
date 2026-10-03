@@ -75,3 +75,21 @@ def error_result(message: str, session_id: Optional[str] = None) -> MutationResu
         message=message,
         session_id=session_id,
     )
+
+
+def ceiling_exceeded_result(
+    message: str,
+    diff: Dict[str, Any],
+    hint: str,
+    session_id: str,
+    version: Optional[int] = None,
+) -> MutationResult:
+    return MutationResult(
+        ok=False,
+        status="CEILING_EXCEEDED",
+        message=message,
+        diff=diff,
+        version=version,
+        hint=hint,
+        session_id=session_id,
+    )

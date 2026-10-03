@@ -15,12 +15,13 @@ from core.jsonutil import compute_diff, first_immutable_violation, rejection_hin
 from core.models import (
     MutationResult,
     ZeroRotError,
+    ceiling_exceeded_result,
     error_result,
     rejected_result,
     success_result,
 )
 from core.store import ZeroRotStore
-from core.tokens import estimate_messages_tokens, payload_char_count
+from core.tokens import estimate_messages_tokens, estimate_text_tokens, payload_char_count
 
 
 Executor = Callable[[List[Dict[str, str]]], str]
@@ -41,12 +42,16 @@ class ZeroRotAdapter:
         data_dir: Optional[str] = None,
         workload_type: Optional[str] = None,
         vault_path: Optional[str] = None,
+        max_scratchpad_bytes: Optional[int] = None,
+        max_scratchpad_tokens: Optional[int] = None,
     ):
         self.session_id = session_id
         self.data_dir = os.path.abspath(data_dir or default_data_dir())
         self.store = ZeroRotStore(self.data_dir)
         self.vault_path = vault_path
         self.immutable_paths = list(immutable_paths or ["meta.session_id"])
+        self.max_scratchpad_bytes = max_scratchpad_bytes
+        self.max_scratchpad_tokens = max_scratchpad_tokens
 
         if not self.store.has_session(session_id):
             if initial_state is None:
@@ -78,6 +83,29 @@ class ZeroRotAdapter:
             raise ZeroRotError(str(result))
         return int(result.version or self.current_version())
 
+    def _check_scratchpad_ceiling(self, state: Dict[str, Any]) -> Optional[str]:
+        """Check if scratchpad exceeds configured limits. Returns error message or None."""
+        if self.max_scratchpad_bytes is None and self.max_scratchpad_tokens is None:
+            return None
+        
+        state_json = json.dumps(state, ensure_ascii=False)
+        state_bytes = len(state_json.encode("utf-8"))
+        state_tokens = estimate_text_tokens(state_json)
+        
+        violations = []
+        if self.max_scratchpad_bytes is not None and state_bytes > self.max_scratchpad_bytes:
+            violations.append(
+                f"Scratchpad size {state_bytes} bytes exceeds limit of {self.max_scratchpad_bytes} bytes"
+            )
+        if self.max_scratchpad_tokens is not None and state_tokens > self.max_scratchpad_tokens:
+            violations.append(
+                f"Scratchpad size {state_tokens} tokens exceeds limit of {self.max_scratchpad_tokens} tokens"
+            )
+        
+        if violations:
+            return "; ".join(violations) + "."
+        return None
+
     def current_version(self) -> int:
         return self.store.get_version(self.session_id)
 
@@ -94,6 +122,8 @@ class ZeroRotAdapter:
             old_state = self.store.get_state(self.session_id)
             immutable_paths = self.store.get_immutable_paths(self.session_id)
             diff = compute_diff(old_state, payload)
+            
+            # Check immutable paths first
             violated = first_immutable_violation(diff, immutable_paths)
             if violated:
                 hint = rejection_hint(violated, old_state, immutable_paths)
@@ -101,6 +131,24 @@ class ZeroRotAdapter:
                 self.store.record_rejection(self.session_id, diff, message)
                 return rejected_result(
                     message=message,
+                    diff=diff,
+                    hint=hint,
+                    session_id=self.session_id,
+                    version=self.store.get_version(self.session_id),
+                )
+            
+            # Check scratchpad ceiling
+            ceiling_error = self._check_scratchpad_ceiling(payload)
+            if ceiling_error:
+                hint = (
+                    f"{ceiling_error}\n"
+                    "Reduce scratchpad size by removing data, truncating lists, or "
+                    "deleting unnecessary keys. Lists and newly added keys count toward the limit.\n"
+                    f"CURRENT_VALID_STATE:\n{json.dumps(old_state, indent=2)}"
+                )
+                self.store.record_rejection(self.session_id, diff, ceiling_error)
+                return ceiling_exceeded_result(
+                    message=ceiling_error,
                     diff=diff,
                     hint=hint,
                     session_id=self.session_id,
@@ -137,6 +185,15 @@ class ZeroRotAdapter:
     ) -> List[Dict[str, str]]:
         """Hard erase: return a 2-message frame. History is never an argument."""
         current_state = self.store.get_state(self.session_id)
+        
+        # Check scratchpad ceiling before assembling payload
+        ceiling_error = self._check_scratchpad_ceiling(current_state)
+        if ceiling_error:
+            raise ZeroRotError(
+                f"Cannot assemble payload: {ceiling_error} "
+                "Scratchpad must be reduced before the next turn."
+            )
+        
         system = (
             f"{system_persona}\n\nCRITICAL: You are running inside an O(1) stateless "
             "0(rot) sandbox frame. You must explicitly use tools to mutate the "
