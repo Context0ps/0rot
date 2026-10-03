@@ -27,6 +27,8 @@ Traditional agent loops append every user turn, tool dump, and error to one chat
 
 Token use is **O(1) in conversation turns**. It is **O(scratchpad size)** in the working set. If an agent copies transcripts into the scratchpad, the prompt will grow. That distinction is intentional and tested.
 
+**Scratchpad ceiling.** Optional `max_scratchpad_bytes` and `max_scratchpad_tokens` parameters enforce fail-closed size limits on the scratchpad. Growth via lists, newly added keys, and all other mutations count toward these limits. When a commit or payload assembly would exceed the ceiling, the operation is rejected with a hint to reduce scratchpad size, ensuring the O(1)-history claim holds in practice. The offline recall harness in `tests/test_recall_harness.py` validates that distinctive facts persist across many mutations, the assembled payload remains exactly two messages, and oversized scratchpads are rejected—without calling any vendor model or requiring API keys.
+
 ---
 
 ## Claims: proven vs disclosed
@@ -116,6 +118,8 @@ adapter = ZeroRotAdapter(
     immutable_paths=guardrails,
     session_id="run-1",
     data_dir=".zerorot",
+    max_scratchpad_bytes=50000,
+    max_scratchpad_tokens=12000,
 )
 
 payload = adapter.inject_to_raw_payload(
