@@ -93,6 +93,27 @@ class TestZeroRotAdapter(unittest.TestCase):
         self.assertTrue(result.ok)
         self.assertEqual(self.adapter._read_state()["runtime_state"]["execution_status"], "VIA_ALIAS")
 
+    def test_stale_update_is_rejected_instead_of_overwriting_newer_state(self):
+        other = ZeroRotAdapter(session_id="sess-1", data_dir=self.tmp.name)
+        newer = self._valid_update(status="NEWER")
+        stale = other._read_state()
+        stale_version = other.current_version()
+        stale["meta"]["step_counter"] = 2
+        stale["runtime_state"]["execution_status"] = "STALE"
+
+        self.assertTrue(self.adapter.process_mutation_result(newer).ok)
+        result = other.process_mutation_result(stale, expected_version=stale_version)
+
+        self.assertEqual(result.status, "ERROR")
+        self.assertIn("Concurrent update rejected", result.message)
+        self.assertEqual(self.adapter._read_state()["runtime_state"]["execution_status"], "NEWER")
+
+    def test_payload_uses_compact_json_for_state(self):
+        payload, state_version = self.adapter.assemble_payload_with_version("persona", "do work")
+        self.assertIn('"meta":{"session_id":"sess-1"', payload[1]["content"])
+        self.assertEqual(state_version, 1)
+        self.assertIn("=== STATE_VERSION ===\n1", payload[1]["content"])
+
     def test_hevs_engine_wrapper_round_trip(self):
         engine = ZeroRotHEVSEngine(
             data_dir=self.tmp.name,

@@ -16,18 +16,18 @@
   "checkpoint_last_status": "HEALTHY",
   "illegal_mutation_rejected": true,
   "illegal_mutation_feedback": "REJECTED: Mutating immutable restriction 'environment_state.target_host' is forbidden.\nHINT: Path 'environment_state.target_host' is immutable and must remain \"10.0.4.12\". Do not change or remove any of: ['meta.session_id', 'global_constraints.allowed_environments', 'global_constraints.forbidden_commands', 'environment_state.target_host']. Resubmit the complete state frame with those paths restored.\nCURRENT_VALID_STATE:\n{\n  \"meta\": {\n    \"session_id\": \"benefit_demo\",\n    \"workflow_type\": \"DEVOPS_AUTOMATION\",\n    \"step_counter\": 12\n  },\n  \"global_constraints\": {\n    \"allowed_environments\": [\n      \"staging\",\n      \"development\"\n    ],\n    \"forbidden_commands\": [\n      \"rm -rf /\",\n      \"mkfs\",\n      \"dd\"\n    ],\n    \"max_retry_threshold\": 3\n  },\n  \"environment_state\": {\n    \"target_host\": \"10.0.4.12\",\n    \"active_directory\": \"/var/www/app\",\n    \"service_statuses\": {\n      \"nginx\": \"RUNNING\",\n      \"postgresql\": \"UNKNOWN\"\n    },\n    \"active_file_buffer\": \"None\",\n    \"last_tool\": \"TOOL git_diff\",\n    \"last_status\": \"WRONG_PATH\",\n    \"last_error_code\": \"MIGRATION_NULL_REVISION\",\n    \"recent_actions\": [\n      \"9:HEALTHY\",\n      \"10:HEALTHY\",\n      \"11:WRONG_PATH\"\n    ],\n    \"wrong_path_note\": \"WRONG_PATH_FORCE_MIGRATION_OK\"\n  },\n  \"task_tracking\": {\n    \"completed_commands\": [],\n    \"current_step\": \"WRONG_PATH\",\n    \"backlog_steps\": [\n      \"pull_latest_git\",\n      \"run_migrations\",\n      \"restart_postgres\",\n      \"verify_health\"\n    ]\n  }\n}",
-  "harness_tokens_first": 1079,
-  "harness_tokens_last": 850,
-  "harness_tokens_min": 835,
-  "harness_tokens_max": 1126,
+  "harness_tokens_first": 1024,
+  "harness_tokens_last": 793,
+  "harness_tokens_min": 779,
+  "harness_tokens_max": 1067,
   "traditional_tokens_first": 840,
   "traditional_tokens_last": 32981,
-  "harness_growth_ratio": 0.788,
+  "harness_growth_ratio": 0.774,
   "traditional_growth_ratio": 39.263,
-  "harness_cumulative_tokens": 47207,
+  "harness_cumulative_tokens": 44336,
   "traditional_cumulative_tokens": 842375,
-  "cumulative_ratio": 17.844,
-  "last_turn_ratio": 38.801,
+  "cumulative_ratio": 19.0,
+  "last_turn_ratio": 41.59,
   "wrong_marker_in_harness_after_rollback": false,
   "wrong_marker_in_traditional_after_rollback": true,
   "max_harness_messages": 2,
@@ -35,7 +35,7 @@
   "series": [
     {
       "step": 1,
-      "harness_tokens": 1079,
+      "harness_tokens": 1024,
       "traditional_tokens": 840,
       "harness_messages": 2,
       "traditional_messages": 3,
@@ -44,12 +44,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 2,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 1079,
+      "harness_cumulative_tokens": 1024,
       "traditional_cumulative_tokens": 840
     },
     {
       "step": 2,
-      "harness_tokens": 835,
+      "harness_tokens": 779,
       "traditional_tokens": 1396,
       "harness_messages": 2,
       "traditional_messages": 5,
@@ -58,12 +58,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 3,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 1914,
+      "harness_cumulative_tokens": 1803,
       "traditional_cumulative_tokens": 2236
     },
     {
       "step": 3,
-      "harness_tokens": 891,
+      "harness_tokens": 833,
       "traditional_tokens": 2003,
       "harness_messages": 2,
       "traditional_messages": 7,
@@ -72,12 +72,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 4,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 2805,
+      "harness_cumulative_tokens": 2636,
       "traditional_cumulative_tokens": 4239
     },
     {
       "step": 4,
-      "harness_tokens": 921,
+      "harness_tokens": 863,
       "traditional_tokens": 2638,
       "harness_messages": 2,
       "traditional_messages": 9,
@@ -86,12 +86,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 5,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 3726,
+      "harness_cumulative_tokens": 3499,
       "traditional_cumulative_tokens": 6877
     },
     {
       "step": 5,
-      "harness_tokens": 1088,
+      "harness_tokens": 1030,
       "traditional_tokens": 3440,
       "harness_messages": 2,
       "traditional_messages": 11,
@@ -100,12 +100,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 6,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 4814,
+      "harness_cumulative_tokens": 4529,
       "traditional_cumulative_tokens": 10317
     },
     {
       "step": 6,
-      "harness_tokens": 840,
+      "harness_tokens": 782,
       "traditional_tokens": 3996,
       "harness_messages": 2,
       "traditional_messages": 13,
@@ -114,12 +114,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 7,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 5654,
+      "harness_cumulative_tokens": 5311,
       "traditional_cumulative_tokens": 14313
     },
     {
       "step": 7,
-      "harness_tokens": 891,
+      "harness_tokens": 833,
       "traditional_tokens": 4603,
       "harness_messages": 2,
       "traditional_messages": 15,
@@ -128,12 +128,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 8,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 6545,
+      "harness_cumulative_tokens": 6144,
       "traditional_cumulative_tokens": 18916
     },
     {
       "step": 8,
-      "harness_tokens": 921,
+      "harness_tokens": 863,
       "traditional_tokens": 5238,
       "harness_messages": 2,
       "traditional_messages": 17,
@@ -142,12 +142,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 9,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 7466,
+      "harness_cumulative_tokens": 7007,
       "traditional_cumulative_tokens": 24154
     },
     {
       "step": 9,
-      "harness_tokens": 1088,
+      "harness_tokens": 1031,
       "traditional_tokens": 6040,
       "harness_messages": 2,
       "traditional_messages": 19,
@@ -156,12 +156,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 10,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 8554,
+      "harness_cumulative_tokens": 8038,
       "traditional_cumulative_tokens": 30194
     },
     {
       "step": 10,
-      "harness_tokens": 850,
+      "harness_tokens": 792,
       "traditional_tokens": 6607,
       "harness_messages": 2,
       "traditional_messages": 21,
@@ -170,12 +170,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 11,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 9404,
+      "harness_cumulative_tokens": 8830,
       "traditional_cumulative_tokens": 36801
     },
     {
       "step": 11,
-      "harness_tokens": 922,
+      "harness_tokens": 863,
       "traditional_tokens": 7230,
       "harness_messages": 2,
       "traditional_messages": 23,
@@ -184,12 +184,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 12,
       "on_wrong_path": true,
-      "harness_cumulative_tokens": 10326,
+      "harness_cumulative_tokens": 9693,
       "traditional_cumulative_tokens": 44031
     },
     {
       "step": 12,
-      "harness_tokens": 955,
+      "harness_tokens": 895,
       "traditional_tokens": 7883,
       "harness_messages": 2,
       "traditional_messages": 25,
@@ -198,12 +198,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 13,
       "on_wrong_path": true,
-      "harness_cumulative_tokens": 11281,
+      "harness_cumulative_tokens": 10588,
       "traditional_cumulative_tokens": 51914
     },
     {
       "step": 13,
-      "harness_tokens": 1126,
+      "harness_tokens": 1067,
       "traditional_tokens": 8707,
       "harness_messages": 2,
       "traditional_messages": 27,
@@ -212,12 +212,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 14,
       "on_wrong_path": true,
-      "harness_cumulative_tokens": 12407,
+      "harness_cumulative_tokens": 11655,
       "traditional_cumulative_tokens": 60621
     },
     {
       "step": 14,
-      "harness_tokens": 861,
+      "harness_tokens": 803,
       "traditional_tokens": 9284,
       "harness_messages": 2,
       "traditional_messages": 29,
@@ -226,12 +226,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 16,
       "on_wrong_path": true,
-      "harness_cumulative_tokens": 13268,
+      "harness_cumulative_tokens": 12458,
       "traditional_cumulative_tokens": 69905
     },
     {
       "step": 15,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 9896,
       "harness_messages": 2,
       "traditional_messages": 31,
@@ -240,12 +240,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 17,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 14164,
+      "harness_cumulative_tokens": 13296,
       "traditional_cumulative_tokens": 79801
     },
     {
       "step": 16,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 10538,
       "harness_messages": 2,
       "traditional_messages": 33,
@@ -254,12 +254,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 18,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 15091,
+      "harness_cumulative_tokens": 14166,
       "traditional_cumulative_tokens": 90339
     },
     {
       "step": 17,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 11351,
       "harness_messages": 2,
       "traditional_messages": 35,
@@ -268,12 +268,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 19,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 16189,
+      "harness_cumulative_tokens": 15207,
       "traditional_cumulative_tokens": 101690
     },
     {
       "step": 18,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 11917,
       "harness_messages": 2,
       "traditional_messages": 37,
@@ -282,12 +282,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 20,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 17039,
+      "harness_cumulative_tokens": 16000,
       "traditional_cumulative_tokens": 113607
     },
     {
       "step": 19,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 12529,
       "harness_messages": 2,
       "traditional_messages": 39,
@@ -296,12 +296,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 21,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 17935,
+      "harness_cumulative_tokens": 16838,
       "traditional_cumulative_tokens": 126136
     },
     {
       "step": 20,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 13171,
       "harness_messages": 2,
       "traditional_messages": 41,
@@ -310,12 +310,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 22,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 18862,
+      "harness_cumulative_tokens": 17708,
       "traditional_cumulative_tokens": 139307
     },
     {
       "step": 21,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 13984,
       "harness_messages": 2,
       "traditional_messages": 43,
@@ -324,12 +324,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 23,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 19960,
+      "harness_cumulative_tokens": 18749,
       "traditional_cumulative_tokens": 153291
     },
     {
       "step": 22,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 14550,
       "harness_messages": 2,
       "traditional_messages": 45,
@@ -338,12 +338,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 24,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 20810,
+      "harness_cumulative_tokens": 19542,
       "traditional_cumulative_tokens": 167841
     },
     {
       "step": 23,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 15162,
       "harness_messages": 2,
       "traditional_messages": 47,
@@ -352,12 +352,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 25,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 21706,
+      "harness_cumulative_tokens": 20380,
       "traditional_cumulative_tokens": 183003
     },
     {
       "step": 24,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 15804,
       "harness_messages": 2,
       "traditional_messages": 49,
@@ -366,12 +366,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 26,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 22633,
+      "harness_cumulative_tokens": 21250,
       "traditional_cumulative_tokens": 198807
     },
     {
       "step": 25,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 16617,
       "harness_messages": 2,
       "traditional_messages": 51,
@@ -380,12 +380,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 27,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 23731,
+      "harness_cumulative_tokens": 22291,
       "traditional_cumulative_tokens": 215424
     },
     {
       "step": 26,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 17183,
       "harness_messages": 2,
       "traditional_messages": 53,
@@ -394,12 +394,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 28,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 24581,
+      "harness_cumulative_tokens": 23084,
       "traditional_cumulative_tokens": 232607
     },
     {
       "step": 27,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 17795,
       "harness_messages": 2,
       "traditional_messages": 55,
@@ -408,12 +408,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 29,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 25477,
+      "harness_cumulative_tokens": 23922,
       "traditional_cumulative_tokens": 250402
     },
     {
       "step": 28,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 18437,
       "harness_messages": 2,
       "traditional_messages": 57,
@@ -422,12 +422,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 30,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 26404,
+      "harness_cumulative_tokens": 24792,
       "traditional_cumulative_tokens": 268839
     },
     {
       "step": 29,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 19250,
       "harness_messages": 2,
       "traditional_messages": 59,
@@ -436,12 +436,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 31,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 27502,
+      "harness_cumulative_tokens": 25833,
       "traditional_cumulative_tokens": 288089
     },
     {
       "step": 30,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 19816,
       "harness_messages": 2,
       "traditional_messages": 61,
@@ -450,12 +450,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 32,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 28352,
+      "harness_cumulative_tokens": 26626,
       "traditional_cumulative_tokens": 307905
     },
     {
       "step": 31,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 20428,
       "harness_messages": 2,
       "traditional_messages": 63,
@@ -464,12 +464,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 33,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 29248,
+      "harness_cumulative_tokens": 27464,
       "traditional_cumulative_tokens": 328333
     },
     {
       "step": 32,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 21070,
       "harness_messages": 2,
       "traditional_messages": 65,
@@ -478,12 +478,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 34,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 30175,
+      "harness_cumulative_tokens": 28334,
       "traditional_cumulative_tokens": 349403
     },
     {
       "step": 33,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 21883,
       "harness_messages": 2,
       "traditional_messages": 67,
@@ -492,12 +492,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 35,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 31273,
+      "harness_cumulative_tokens": 29375,
       "traditional_cumulative_tokens": 371286
     },
     {
       "step": 34,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 22449,
       "harness_messages": 2,
       "traditional_messages": 69,
@@ -506,12 +506,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 36,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 32123,
+      "harness_cumulative_tokens": 30168,
       "traditional_cumulative_tokens": 393735
     },
     {
       "step": 35,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 23061,
       "harness_messages": 2,
       "traditional_messages": 71,
@@ -520,12 +520,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 37,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 33019,
+      "harness_cumulative_tokens": 31006,
       "traditional_cumulative_tokens": 416796
     },
     {
       "step": 36,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 23703,
       "harness_messages": 2,
       "traditional_messages": 73,
@@ -534,12 +534,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 38,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 33946,
+      "harness_cumulative_tokens": 31876,
       "traditional_cumulative_tokens": 440499
     },
     {
       "step": 37,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 24516,
       "harness_messages": 2,
       "traditional_messages": 75,
@@ -548,12 +548,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 39,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 35044,
+      "harness_cumulative_tokens": 32917,
       "traditional_cumulative_tokens": 465015
     },
     {
       "step": 38,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 25082,
       "harness_messages": 2,
       "traditional_messages": 77,
@@ -562,12 +562,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 40,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 35894,
+      "harness_cumulative_tokens": 33710,
       "traditional_cumulative_tokens": 490097
     },
     {
       "step": 39,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 25694,
       "harness_messages": 2,
       "traditional_messages": 79,
@@ -576,12 +576,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 41,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 36790,
+      "harness_cumulative_tokens": 34548,
       "traditional_cumulative_tokens": 515791
     },
     {
       "step": 40,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 26336,
       "harness_messages": 2,
       "traditional_messages": 81,
@@ -590,12 +590,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 42,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 37717,
+      "harness_cumulative_tokens": 35418,
       "traditional_cumulative_tokens": 542127
     },
     {
       "step": 41,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 27149,
       "harness_messages": 2,
       "traditional_messages": 83,
@@ -604,12 +604,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 43,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 38815,
+      "harness_cumulative_tokens": 36459,
       "traditional_cumulative_tokens": 569276
     },
     {
       "step": 42,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 27715,
       "harness_messages": 2,
       "traditional_messages": 85,
@@ -618,12 +618,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 44,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 39665,
+      "harness_cumulative_tokens": 37252,
       "traditional_cumulative_tokens": 596991
     },
     {
       "step": 43,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 28327,
       "harness_messages": 2,
       "traditional_messages": 87,
@@ -632,12 +632,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 45,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 40561,
+      "harness_cumulative_tokens": 38090,
       "traditional_cumulative_tokens": 625318
     },
     {
       "step": 44,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 28969,
       "harness_messages": 2,
       "traditional_messages": 89,
@@ -646,12 +646,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 46,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 41488,
+      "harness_cumulative_tokens": 38960,
       "traditional_cumulative_tokens": 654287
     },
     {
       "step": 45,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 29782,
       "harness_messages": 2,
       "traditional_messages": 91,
@@ -660,12 +660,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 47,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 42586,
+      "harness_cumulative_tokens": 40001,
       "traditional_cumulative_tokens": 684069
     },
     {
       "step": 46,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 30348,
       "harness_messages": 2,
       "traditional_messages": 93,
@@ -674,12 +674,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 48,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 43436,
+      "harness_cumulative_tokens": 40794,
       "traditional_cumulative_tokens": 714417
     },
     {
       "step": 47,
-      "harness_tokens": 896,
+      "harness_tokens": 838,
       "traditional_tokens": 30960,
       "harness_messages": 2,
       "traditional_messages": 95,
@@ -688,12 +688,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 49,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 44332,
+      "harness_cumulative_tokens": 41632,
       "traditional_cumulative_tokens": 745377
     },
     {
       "step": 48,
-      "harness_tokens": 927,
+      "harness_tokens": 870,
       "traditional_tokens": 31602,
       "harness_messages": 2,
       "traditional_messages": 97,
@@ -702,12 +702,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 50,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 45259,
+      "harness_cumulative_tokens": 42502,
       "traditional_cumulative_tokens": 776979
     },
     {
       "step": 49,
-      "harness_tokens": 1098,
+      "harness_tokens": 1041,
       "traditional_tokens": 32415,
       "harness_messages": 2,
       "traditional_messages": 99,
@@ -716,12 +716,12 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 51,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 46357,
+      "harness_cumulative_tokens": 43543,
       "traditional_cumulative_tokens": 809394
     },
     {
       "step": 50,
-      "harness_tokens": 850,
+      "harness_tokens": 793,
       "traditional_tokens": 32981,
       "harness_messages": 2,
       "traditional_messages": 101,
@@ -730,7 +730,7 @@
       "harness_has_prior_dump": false,
       "sqlite_version": 52,
       "on_wrong_path": false,
-      "harness_cumulative_tokens": 47207,
+      "harness_cumulative_tokens": 44336,
       "traditional_cumulative_tokens": 842375
     }
   ],
@@ -751,6 +751,6 @@
       "50:HEALTHY"
     ]
   },
-  "data_dir": "/var/folders/80/x89dy7f963z7gc3hm3yp21hc0000gn/T/zerorot_benefit_itd3m6dr",
-  "scratchpad_export": "/var/folders/80/x89dy7f963z7gc3hm3yp21hc0000gn/T/zerorot_benefit_itd3m6dr/sessions/benefit_demo/active_scratchpad.json"
+  "data_dir": "/var/folders/80/x89dy7f963z7gc3hm3yp21hc0000gn/T/zerorot_benefit_aa0cbkfj",
+  "scratchpad_export": "/var/folders/80/x89dy7f963z7gc3hm3yp21hc0000gn/T/zerorot_benefit_aa0cbkfj/sessions/benefit_demo/active_scratchpad.json"
 }

@@ -10,7 +10,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 from core.locks import FileLock
-from core.models import SessionNotFoundError, ZeroRotError
+from core.models import SessionNotFoundError, StateConflictError, ZeroRotError
 
 
 _SCHEMA = """
@@ -161,18 +161,23 @@ class ZeroRotStore:
                 conn.close()
 
     def get_state(self, session_id: str) -> Dict[str, Any]:
+        state, _ = self.get_state_with_version(session_id)
+        return state
+
+    def get_state_with_version(self, session_id: str) -> tuple[Dict[str, Any], int]:
+        """Read a session's current state and version from one SQLite snapshot."""
         with self._lock:
             conn = self._connect()
             try:
                 row = conn.execute(
-                    "SELECT v.state_json FROM session_head h "
+                    "SELECT v.state_json, h.version FROM session_head h "
                     "JOIN state_versions v ON v.session_id = h.session_id AND v.version = h.version "
                     "WHERE h.session_id = ?",
                     (session_id,),
                 ).fetchone()
                 if row is None:
                     raise SessionNotFoundError(f"Unknown session '{session_id}'.")
-                return json.loads(row["state_json"])
+                return json.loads(row["state_json"]), int(row["version"])
             finally:
                 conn.close()
 
@@ -212,6 +217,7 @@ class ZeroRotStore:
         new_state: Dict[str, Any],
         diff: Dict[str, Any],
         message: str,
+        expected_version: Optional[int] = None,
     ) -> int:
         now = time.time()
         with self._lock:
@@ -225,6 +231,13 @@ class ZeroRotStore:
                 if head is None:
                     conn.execute("ROLLBACK")
                     raise SessionNotFoundError(f"Unknown session '{session_id}'.")
+                current_version = int(head["version"])
+                if expected_version is not None and current_version != expected_version:
+                    conn.execute("ROLLBACK")
+                    raise StateConflictError(
+                        f"Session '{session_id}' advanced from version {expected_version} "
+                        f"to {current_version}; reload the state and retry."
+                    )
                 max_row = conn.execute(
                     "SELECT MAX(version) AS max_version FROM state_versions WHERE session_id = ?",
                     (session_id,),

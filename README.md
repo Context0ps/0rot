@@ -118,14 +118,16 @@ adapter = ZeroRotAdapter(
     data_dir=".zerorot",
 )
 
-payload = adapter.inject_to_raw_payload(
+payload, state_version = adapter.assemble_payload_with_version(
     system_persona=open("ZEROROT_SYSTEM_INSTRUCTION.md").read(),
     user_prompt="Check nginx and record the service status.",
 )
 # send `payload` to your model — never append prior turns
 
-feedback = adapter.process_mutation(proposed_new_state)
-# REJECTED payloads include CURRENT_VALID_STATE for the next attempt
+# Copy STATE_VERSION from the assembled payload into the mutation call when
+# multiple workers may update the same session; a stale write is then rejected.
+feedback = adapter.process_mutation(proposed_new_state, expected_version=state_version)
+# REJECTED payloads include CURRENT_VALID_STATE for the next attempt.
 
 adapter.rollback(1)
 ```

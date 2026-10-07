@@ -15,6 +15,10 @@ class SessionNotFoundError(ZeroRotError):
     pass
 
 
+class StateConflictError(ZeroRotError):
+    """Raised when a session head advanced before a mutation was committed."""
+
+
 @dataclass
 class MutationResult:
     ok: bool

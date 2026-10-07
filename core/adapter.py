@@ -14,6 +14,7 @@ from typing import Any, Callable, Dict, List, Optional
 from core.jsonutil import compute_diff, first_immutable_violation, rejection_hint
 from core.models import (
     MutationResult,
+    StateConflictError,
     ZeroRotError,
     error_result,
     rejected_result,
@@ -85,13 +86,19 @@ class ZeroRotAdapter:
         self,
         proposed_state: Optional[Dict[str, Any]] = None,
         proposed_new_state: Optional[Dict[str, Any]] = None,
+        expected_version: Optional[int] = None,
     ) -> MutationResult:
         payload = proposed_state if proposed_state is not None else proposed_new_state
         if not isinstance(payload, dict):
             return error_result("Proposed state must be a JSON object.", self.session_id)
 
         try:
-            old_state = self.store.get_state(self.session_id)
+            old_state, current_version = self.store.get_state_with_version(self.session_id)
+            if expected_version is not None and expected_version != current_version:
+                raise StateConflictError(
+                    f"Session '{self.session_id}' advanced from version {expected_version} "
+                    f"to {current_version}; reload the state and retry."
+                )
             immutable_paths = self.store.get_immutable_paths(self.session_id)
             diff = compute_diff(old_state, payload)
             violated = first_immutable_violation(diff, immutable_paths)
@@ -112,6 +119,7 @@ class ZeroRotAdapter:
                 payload,
                 diff,
                 "State modified.",
+                expected_version=current_version,
             )
             return success_result(
                 message="State modified.",
@@ -119,6 +127,8 @@ class ZeroRotAdapter:
                 version=version,
                 session_id=self.session_id,
             )
+        except StateConflictError as exc:
+            return error_result(f"Concurrent update rejected: {exc}", self.session_id)
         except Exception as exc:
             return error_result(f"Processing failed: {exc}", self.session_id)
 
@@ -126,8 +136,11 @@ class ZeroRotAdapter:
         self,
         proposed_state: Optional[Dict[str, Any]] = None,
         proposed_new_state: Optional[Dict[str, Any]] = None,
+        expected_version: Optional[int] = None,
     ) -> str:
-        return str(self.process_mutation_result(proposed_state, proposed_new_state))
+        return str(
+            self.process_mutation_result(proposed_state, proposed_new_state, expected_version)
+        )
 
     def assemble_payload(
         self,
@@ -135,8 +148,19 @@ class ZeroRotAdapter:
         user_prompt: str,
         knowledge_slice: Optional[Dict[str, Any]] = None,
     ) -> List[Dict[str, str]]:
-        """Hard erase: return a 2-message frame. History is never an argument."""
-        current_state = self.store.get_state(self.session_id)
+        payload, _ = self.assemble_payload_with_version(
+            system_persona, user_prompt, knowledge_slice
+        )
+        return payload
+
+    def assemble_payload_with_version(
+        self,
+        system_persona: str,
+        user_prompt: str,
+        knowledge_slice: Optional[Dict[str, Any]] = None,
+    ) -> tuple[List[Dict[str, str]], int]:
+        """Build a two-message hard-erase frame and return its state version."""
+        current_state, state_version = self.store.get_state_with_version(self.session_id)
         system = (
             f"{system_persona}\n\nCRITICAL: You are running inside an O(1) stateless "
             "0(rot) sandbox frame. You must explicitly use tools to mutate the "
@@ -145,21 +169,23 @@ class ZeroRotAdapter:
         )
         user_parts = [
             "=== VALIDATED_SCRATCHPAD_STATE ===",
-            json.dumps(current_state, indent=2),
+            json.dumps(current_state, ensure_ascii=False, separators=(",", ":")),
+            "=== STATE_VERSION ===",
+            str(state_version),
         ]
         if knowledge_slice is not None:
             user_parts.extend(
                 [
                     "",
                     "=== COMPILED_KNOWLEDGE_BASE ===",
-                    json.dumps(knowledge_slice, indent=2),
+                    json.dumps(knowledge_slice, ensure_ascii=False, separators=(",", ":")),
                 ]
             )
         user_parts.extend(["", "=== NEW_DELTA_INPUT ===", user_prompt])
         return [
             {"role": "system", "content": system},
             {"role": "user", "content": "\n".join(user_parts)},
-        ]
+        ], state_version
 
     def inject_to_raw_payload(self, system_persona: str, user_prompt: str) -> List[Dict[str, str]]:
         return self.assemble_payload(system_persona, user_prompt)
@@ -260,9 +286,19 @@ class ZeroRotAdapter:
                 proposed_new_state: dict = Field(
                     description="The complete updated JSON state dictionary frame."
                 )
+                expected_version: Optional[int] = Field(
+                    default=None,
+                    description=(
+                        "The state_version supplied with the prompt. Include it to reject "
+                        "a stale update instead of overwriting a newer scratchpad."
+                    ),
+                )
 
-            def _mutate(proposed_new_state: dict) -> str:
-                return self.process_mutation(proposed_new_state=proposed_new_state)
+            def _mutate(proposed_new_state: dict, expected_version: Optional[int] = None) -> str:
+                return self.process_mutation(
+                    proposed_new_state=proposed_new_state,
+                    expected_version=expected_version,
+                )
 
             return StructuredTool.from_function(
                 func=_mutate,
