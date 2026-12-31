@@ -50,9 +50,10 @@ Also verified offline: `examples/demo_runner.py`, `examples/benefit_demo.py`.
 
 ## Packaging
 
-- Distribution name: `zerorotharness` (import path remains `core` / `integrations`)
-- Console script: `zerorot = core.cli:main`
-- Preview metadata: version `0.1.0`, `requires-python >=3.10`, Apache-2.0
+- Distribution name: `zerorot` (import package `zerorot`, integrations at
+  `zerorot.integrations`; the bare `core` import was removed in `0.2.0`)
+- Console script: `zerorot = zerorot.cli:main`
+- Preview metadata: version `0.2.0`, `requires-python >=3.10`, Apache-2.0
 - Optional extras: `dev`, `langchain`, `claude`, `pi`, `all`
 
 ## Half-finished / hygiene notes addressed in the preview PR
@@ -63,7 +64,7 @@ Also verified offline: `examples/demo_runner.py`, `examples/benefit_demo.py`.
   `Python X.Y / ubuntu-latest`
 - Community files, changelog, short README, docs split, demo GIF
 - `.gitignore` covers `.env`, datasets, and reports
-- Author metadata no longer points at a placeholder `zerorotharness.org` mailbox
+- Author metadata no longer points at a placeholder `zerorot.org` mailbox
 
 ## Full-history audit (report only)
 
@@ -76,7 +77,7 @@ Also verified offline: `examples/demo_runner.py`, `examples/benefit_demo.py`.
 | Author aliases `cubeddu` / `Juan Cubeddu` / `Cursor Agent` | info | Normal for private development history |
 | Synthetic benefit demo JSON committed | info | Offline measurement fixture, not a corpus — OK to keep |
 | GitHub repo description still markets “cuts API bills by 90%” / “stops attention decay” | medium (metadata) | Not in git; owner should update the GitHub description at publish time (suggested text in the PR report) |
-| Package import path remains `core` | info | Intentional; renaming would be a breaking library change — deferred |
+| Package import path was bare `core` at `0.1.0` | info | Resolved in `0.2.0` (`zerorot` / `zerorot.integrations`) |
 
 Branches examined: `main`, `updates` (`4730ed85…`),
 `cursor/scratchpad-ceiling-and-recall-5fa4`.
@@ -86,12 +87,10 @@ Branches examined: `main`, `updates` (`4730ed85…`),
 These would improve the product but are out of scope for a docs/license/CI
 preview PR:
 
-1. Public package / import rename away from bare `core` (breaking).
-2. Richer non-interactive CLI for remember/recall/receipt printing (demo helper
+1. Richer non-interactive CLI for remember/recall/receipt printing (demo helper
    lives under `docs/demo/` instead).
-3. Optional vendor tokenizer behind an opt-in flag (default estimator stays).
-4. Replace placeholder-era branding in ASCII CLI banner beyond the version bump.
-5. Decide whether `examples/benefit_results.json` should be generated-only
+2. Optional vendor tokenizer behind an opt-in flag (default estimator stays).
+3. Decide whether `examples/benefit_results.json` should be generated-only
    (currently committed as a reproducible offline record).
 
 ## Recommendation for going public

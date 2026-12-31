@@ -19,9 +19,9 @@ import json
 import tempfile
 import unittest
 
-from core.adapter import ZeroRotAdapter
-from core.templates import ZeroRotTemplateGenerator
-from core.tokens import estimate_messages_tokens, growth_ratio, traditional_history
+from zerorot.adapter import ZeroRotAdapter
+from zerorot.templates import ZeroRotTemplateGenerator
+from zerorot.tokens import estimate_messages_tokens, growth_ratio, traditional_history
 
 
 class TestAdvertisedBehavior(unittest.TestCase):

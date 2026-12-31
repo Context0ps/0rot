@@ -18,8 +18,8 @@ class ZeroRotClaudeMiddleware:
     it with the bounded two-message payload.
     
     Usage:
-        from integrations.claude_integration import ZeroRotClaudeMiddleware
-        from core import ZeroRotAdapter
+        from zerorot.integrations.claude_integration import ZeroRotClaudeMiddleware
+        from zerorot import ZeroRotAdapter
         
         adapter = ZeroRotAdapter(
             initial_state={"meta": {"session_id": "claude-1"}},

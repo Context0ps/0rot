@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from core.ontology_compiler import ZeroRotOntologyCompiler
+from zerorot.ontology_compiler import ZeroRotOntologyCompiler
 
 
 class TestZeroRotOntology(unittest.TestCase):

@@ -3,8 +3,8 @@ import tempfile
 import threading
 import unittest
 
-from core.models import SessionNotFoundError
-from core.store import ZeroRotStore
+from zerorot.models import SessionNotFoundError
+from zerorot.store import ZeroRotStore
 
 
 class TestZeroRotStore(unittest.TestCase):

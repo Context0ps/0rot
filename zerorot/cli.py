@@ -7,9 +7,9 @@ import json
 import sys
 from typing import Optional
 
-from core.adapter import ZeroRotAdapter, default_data_dir
-from core.jsonutil import parse_llm_json
-from core.templates import ZeroRotTemplateGenerator
+from zerorot.adapter import ZeroRotAdapter, default_data_dir
+from zerorot.jsonutil import parse_llm_json
+from zerorot.templates import ZeroRotTemplateGenerator
 
 
 class ZeroRotCLI:
@@ -37,7 +37,9 @@ class ZeroRotCLI:
         print(r"  | |_| |  | | | | || || (_) | | | || (_ ")
         print(r"  \_____/  |_| |_| ||_(_)___/|_| |_|\___ ")
         print("=" * 65)
-        print("  0(rot) HARNESS v0.1.0 — Local stateless memory layer")
+        from zerorot import __version__
+
+        print(f"  0(rot) HARNESS v{__version__} — Local stateless memory layer")
         print("  History is erased each turn. State lives in SQLite.")
         print("=" * 65)
 

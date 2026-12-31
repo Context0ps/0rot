@@ -17,8 +17,8 @@ import json
 import tempfile
 import unittest
 
-from core.adapter import ZeroRotAdapter
-from core.models import ZeroRotError
+from zerorot.adapter import ZeroRotAdapter
+from zerorot.models import ZeroRotError
 
 
 class TestScratchpadCeiling(unittest.TestCase):

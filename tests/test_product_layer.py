@@ -15,7 +15,7 @@ import json
 import tempfile
 import unittest
 
-from core.adapter import ZeroRotAdapter
+from zerorot.adapter import ZeroRotAdapter
 
 
 class TestDropInAdapter(unittest.TestCase):
@@ -302,7 +302,7 @@ class TestPerTurnReceipt(unittest.TestCase):
             data_dir=self.tmp.name,
         )
         
-        from core.tokens import estimate_messages_tokens, traditional_history
+        from zerorot.tokens import estimate_messages_tokens, traditional_history
         
         persona = "You are helpful"
         turns = []

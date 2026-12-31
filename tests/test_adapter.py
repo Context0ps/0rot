@@ -3,8 +3,8 @@ import json
 import tempfile
 import unittest
 
-from core.adapter import ZeroRotAdapter, ZeroRotHEVSEngine
-from core.templates import ZeroRotTemplateGenerator
+from zerorot.adapter import ZeroRotAdapter, ZeroRotHEVSEngine
+from zerorot.templates import ZeroRotTemplateGenerator
 
 
 class TestZeroRotAdapter(unittest.TestCase):

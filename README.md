@@ -1,5 +1,7 @@
 # 0(rot)
 
+**[English](README.md) | [简体中文](README.zh-CN.md)**
+
 <p align="center">
   <img src="docs/assets/logo-0rot-mono-wide.svg" alt="0(rot)" width="520"/>
 </p>

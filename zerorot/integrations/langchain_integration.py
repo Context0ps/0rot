@@ -24,8 +24,8 @@ class ZeroRotLangChainCallback(BaseCallbackHandler):
     """LangChain callback that intercepts messages and applies 0(rot) bounded memory.
     
     Usage:
-        from integrations.langchain_integration import ZeroRotLangChainCallback
-        from core import ZeroRotAdapter
+        from zerorot.integrations.langchain_integration import ZeroRotLangChainCallback
+        from zerorot import ZeroRotAdapter
         
         adapter = ZeroRotAdapter(
             initial_state={"meta": {"session_id": "lc-1"}},

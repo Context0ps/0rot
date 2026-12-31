@@ -25,9 +25,9 @@ from typing import Any, Dict, List, Tuple
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from core.adapter import ZeroRotAdapter
-from core.templates import ZeroRotTemplateGenerator
-from core.tokens import estimate_messages_tokens, traditional_history
+from zerorot.adapter import ZeroRotAdapter
+from zerorot.templates import ZeroRotTemplateGenerator
+from zerorot.tokens import estimate_messages_tokens, traditional_history
 
 
 PERSONA = (

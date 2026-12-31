@@ -12,10 +12,10 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from core.adapter import ZeroRotAdapter
-from core.ontology_compiler import ZeroRotOntologyCompiler
-from core.templates import ZeroRotTemplateGenerator
-from core.tokens import estimate_messages_tokens, traditional_history
+from zerorot.adapter import ZeroRotAdapter
+from zerorot.ontology_compiler import ZeroRotOntologyCompiler
+from zerorot.templates import ZeroRotTemplateGenerator
+from zerorot.tokens import estimate_messages_tokens, traditional_history
 
 
 DEMO_VAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "demo_vault")
