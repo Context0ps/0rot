@@ -6,7 +6,7 @@ from core.store import ZeroRotStore
 from core.templates import ZeroRotTemplateGenerator
 from core.tokens import estimate_messages_tokens, traditional_history
 
-__version__ = "1.0.0"
+__version__ = "0.1.0"
 
 __all__ = [
     "ZeroRotAdapter",

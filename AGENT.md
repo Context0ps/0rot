@@ -36,7 +36,9 @@ core/
   cli.py                  # zerorot entry point
 examples/demo_runner.py     # four profiles + token curve + rollback
 examples/benefit_demo.py    # 50-step flattening + rollback, writes benefit_results.json
-Benefit.md                  # what it actually does; why use it now; what is not claimed
+docs/benefits.md            # why use it now
+docs/whats-measured.md      # proven vs not measured
+docs/how-it-works.md        # HEVS overview
 tests/test_claims.py        # advertised behavior lock
 tests/test_benefit_demo.py  # measured flattening and rewind
 ZEROROT_SYSTEM_INSTRUCTION.md

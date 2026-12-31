@@ -24,6 +24,14 @@ secrets.json
 credentials.json
 .direnv/
 
+# Datasets and local reports (never commit)
+datasets/
+**/datasets/
+reports/
+**/reports/
+*.parquet
+*.sqlite
+
 # Python
 __pycache__/
 *.py[cod]

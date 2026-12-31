@@ -37,7 +37,7 @@ class ZeroRotCLI:
         print(r"  | |_| |  | | | | || || (_) | | | || (_ ")
         print(r"  \_____/  |_| |_| ||_(_)___/|_| |_|\___ ")
         print("=" * 65)
-        print("  0(rot) HARNESS v1.0.0 — Local stateless memory layer")
+        print("  0(rot) HARNESS v0.1.0 — Local stateless memory layer")
         print("  History is erased each turn. State lives in SQLite.")
         print("=" * 65)
 
