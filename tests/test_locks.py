@@ -5,7 +5,7 @@ import threading
 import time
 import unittest
 
-from core.locks import FileLock
+from zerorot.locks import FileLock
 
 
 class TestFileLock(unittest.TestCase):

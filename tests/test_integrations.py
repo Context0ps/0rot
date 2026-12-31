@@ -13,8 +13,8 @@ import json
 import tempfile
 import unittest
 
-from core.adapter import ZeroRotAdapter
-from integrations import (
+from zerorot.adapter import ZeroRotAdapter
+from zerorot.integrations import (
     intercept_langchain_messages,
     intercept_claude_messages,
     ZeroRotClaudeMiddleware,

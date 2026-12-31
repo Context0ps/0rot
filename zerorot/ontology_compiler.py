@@ -7,7 +7,7 @@ import os
 import re
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from core.locks import FileLock
+from zerorot.locks import FileLock
 
 
 class ZeroRotOntologyCompiler:

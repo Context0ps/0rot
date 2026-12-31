@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 import unittest
 
-from core.jsonutil import flatten_dict
-from core.templates import ZeroRotTemplateGenerator
+from zerorot.jsonutil import flatten_dict
+from zerorot.templates import ZeroRotTemplateGenerator
 
 
 WORKLOADS = (

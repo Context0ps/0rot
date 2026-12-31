@@ -22,7 +22,7 @@ assignees: ""
 
 - OS:
 - Python version:
-- 0(rot) / zerorotharness version / commit:
+- 0(rot) / zerorot version / commit:
 - Install method (`pip install -e .`, etc.):
 
 ## Additional context

@@ -3,8 +3,8 @@ import json
 import tempfile
 import unittest
 
-from core.cli import ZeroRotCLI
-from core.jsonutil import parse_llm_json
+from zerorot.cli import ZeroRotCLI
+from zerorot.jsonutil import parse_llm_json
 
 
 class TestJsonExtraction(unittest.TestCase):

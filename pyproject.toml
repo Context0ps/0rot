@@ -3,8 +3,8 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "zerorotharness"
-version = "0.1.0"
+name = "zerorot"
+version = "0.2.0"
 authors = [
     { name = "Juan Cubeddu" }
 ]
@@ -46,7 +46,7 @@ all = [
 ]
 
 [project.scripts]
-zerorot = "core.cli:main"
+zerorot = "zerorot.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Context0ps/0rot"
@@ -54,7 +54,7 @@ Issues = "https://github.com/Context0ps/0rot/issues"
 Changelog = "https://github.com/Context0ps/0rot/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
-include = ["core*", "integrations*"]
+include = ["zerorot*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

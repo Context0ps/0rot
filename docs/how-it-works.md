@@ -63,7 +63,7 @@ a head pointer.
 ## Middleware sketch
 
 ```python
-from core import ZeroRotAdapter, ZeroRotTemplateGenerator
+from zerorot import ZeroRotAdapter, ZeroRotTemplateGenerator
 
 schema, guardrails = ZeroRotTemplateGenerator.generate("devops", "run-1")
 adapter = ZeroRotAdapter(

@@ -44,6 +44,14 @@ API keys and no live model calls.
   budget cap and stay out of default contributor flows.
 - Keep local harness state (`.zerorot/`, `*.db`, scratchpad exports) out of git.
 
+## Translations
+
+README translations live beside the English file as `README.<lang>.md` (for
+example `README.zh-CN.md`). Keep claims, commands, flags, numbers, and links as
+honest and accurate as the English README, and update translations when the
+English front page changes. A language switcher near the top of each README
+(`English | 简体中文`, linked) should stay easy to extend for more locales.
+
 ## Pull requests
 
 1. Open one focused PR with a clear description of what changed and how you

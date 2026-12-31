@@ -12,8 +12,8 @@ No API keys are required for the offline tests in `tests/test_integrations.py`.
 Install: `pip install -e ".[langchain]"`
 
 ```python
-from core import ZeroRotAdapter
-from integrations import intercept_langchain_messages
+from zerorot import ZeroRotAdapter
+from zerorot.integrations import intercept_langchain_messages
 
 adapter = ZeroRotAdapter(
     initial_state={"meta": {"session_id": "lc-1"}},
@@ -42,8 +42,8 @@ print(receipt.message_count)  # Always 2
 Install: `pip install -e ".[claude]"`
 
 ```python
-from core import ZeroRotAdapter
-from integrations import ZeroRotClaudeMiddleware, create_claude_query_tool
+from zerorot import ZeroRotAdapter
+from zerorot.integrations import ZeroRotClaudeMiddleware, create_claude_query_tool
 
 adapter = ZeroRotAdapter(
     initial_state={"meta": {"session_id": "claude-1"}},
@@ -64,8 +64,8 @@ query_tool = create_claude_query_tool(adapter)
 Install: `pip install -e ".[pi]"` (no extra deps)
 
 ```python
-from core import ZeroRotAdapter
-from integrations import ZeroRotPiPlugin
+from zerorot import ZeroRotAdapter
+from zerorot.integrations import ZeroRotPiPlugin
 
 adapter = ZeroRotAdapter(
     initial_state={"meta": {"session_id": "pi-1"}},

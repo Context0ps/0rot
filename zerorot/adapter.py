@@ -11,8 +11,8 @@ import os
 import uuid
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from core.jsonutil import compute_diff, first_immutable_violation, rejection_hint
-from core.models import (
+from zerorot.jsonutil import compute_diff, first_immutable_violation, rejection_hint
+from zerorot.models import (
     MutationResult,
     ZeroRotError,
     ceiling_exceeded_result,
@@ -20,8 +20,8 @@ from core.models import (
     rejected_result,
     success_result,
 )
-from core.store import ZeroRotStore
-from core.tokens import estimate_messages_tokens, estimate_text_tokens, payload_char_count
+from zerorot.store import ZeroRotStore
+from zerorot.tokens import estimate_messages_tokens, estimate_text_tokens, payload_char_count
 
 
 Executor = Callable[[List[Dict[str, str]]], str]
@@ -265,7 +265,7 @@ class ZeroRotAdapter:
         user_prompt: str,
         context_seeds: List[str],
     ) -> List[Dict[str, str]]:
-        from core.ontology_compiler import ZeroRotOntologyCompiler
+        from zerorot.ontology_compiler import ZeroRotOntologyCompiler
 
         compiler = ZeroRotOntologyCompiler(
             vault_path=self.vault_path or os.path.join(self.data_dir, "knowledge_vault"),
@@ -281,7 +281,7 @@ class ZeroRotAdapter:
         executor: Optional[Executor] = None,
     ) -> str:
         """Fork an isolated child session. Parent chat history is not copied."""
-        from core.ontology_compiler import ZeroRotOntologyCompiler
+        from zerorot.ontology_compiler import ZeroRotOntologyCompiler
 
         child_id = f"{self.session_id}::sub::{uuid.uuid4().hex[:8]}"
         child_state = {
@@ -380,7 +380,7 @@ class ZeroRotAdapter:
         Returns the value at the specified path, or None if not found.
         Does not return the full state or chat history.
         """
-        from core.jsonutil import get_by_path
+        from zerorot.jsonutil import get_by_path
         
         if version is None:
             state = self.store.get_state(self.session_id)
@@ -423,7 +423,7 @@ class ZeroRotAdapter:
         # Try to extract structured state from the last assistant turn
         if last_assistant:
             try:
-                from core.jsonutil import parse_llm_json
+                from zerorot.jsonutil import parse_llm_json
                 extracted = parse_llm_json(last_assistant)
                 if auto_commit and isinstance(extracted, dict):
                     result = self.process_mutation_result(extracted)

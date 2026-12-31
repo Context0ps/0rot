@@ -19,8 +19,8 @@ class ZeroRotPiPlugin:
     Exposes query_fact as a tool Pi agents can call.
     
     Usage:
-        from integrations.pi_integration import ZeroRotPiPlugin
-        from core import ZeroRotAdapter
+        from zerorot.integrations.pi_integration import ZeroRotPiPlugin
+        from zerorot import ZeroRotAdapter
         
         adapter = ZeroRotAdapter(
             initial_state={"meta": {"session_id": "pi-1"}},

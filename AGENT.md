@@ -24,7 +24,7 @@ validated SQLite scratchpad. It is not a hosted agent platform.
 ## Layout
 
 ```
-core/
+zerorot/
   adapter.py              # HEVS adapter, PTC spawn, LangChain helper
   store.py                # SQLite sessions, versions, audit, export
   locks.py                # O_EXCL file lock for JSON artifacts
@@ -34,6 +34,7 @@ core/
   ontology_compiler.py    # vault compile + context slice
   templates.py            # workload blueprints
   cli.py                  # zerorot entry point
+  integrations/           # LangChain, Claude, Pi drop-ins
 examples/demo_runner.py     # four profiles + token curve + rollback
 examples/benefit_demo.py    # 50-step flattening + rollback, writes benefit_results.json
 docs/benefits.md            # why use it now
@@ -64,5 +65,4 @@ Pre-commit (`setup_hooks.py`) runs the same unittest discovery.
 
 ## Out of scope unless explicitly requested
 
-Vendor model evals, dollar-cost benchmarks, hosted databases, rewriting the
-package name away from `core`.
+Vendor model evals, dollar-cost benchmarks, and hosted databases.

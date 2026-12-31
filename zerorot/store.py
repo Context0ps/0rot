@@ -9,8 +9,8 @@ import threading
 import time
 from typing import Any, Dict, List, Optional
 
-from core.locks import FileLock
-from core.models import SessionNotFoundError, ZeroRotError
+from zerorot.locks import FileLock
+from zerorot.models import SessionNotFoundError, ZeroRotError
 
 
 _SCHEMA = """
